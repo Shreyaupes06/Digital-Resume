@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Shreya Jalan</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f8fb;
+      --border: rgba(26,58,82,0.12);
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --primary: #1a3a52;
+      --accent1: #1a3a52;
+      --accent2: #5ba4d4;
+      --accent3: #8b7355;
+      --accent4: #2d5a8c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)), url('https://i.pinimg.com/736x/88/b1/b5/88b1b53585f4fb1a022eae9ddd426817.jpg') var(--bg);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ── nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 4rem;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.95);
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; letter-spacing: 0.02em; color: var(--primary); font-weight: 600; }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+
+    /* ── hero ── */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem; position: relative; }
+    .hero-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 8vw, 7rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 900px; color: var(--primary); opacity: 0; animation: fadeUp 0.9s 0.4s forwards; }
+    .hero h1 em { font-style: italic; color: var(--accent2); }
+    .hero-sub { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); max-width: 420px; line-height: 1.8; opacity: 0; animation: fadeUp 0.9s 0.6s forwards; }
+    .hero-cta { margin-top: 3rem; display: flex; gap: 1.5rem; opacity: 0; animation: fadeUp 0.9s 0.8s forwards; }
+    .btn { display: inline-block; padding: 0.75rem 2rem; border-radius: 100px; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.25s; }
+    .btn-primary { background: var(--primary); color: #ffffff; border: none; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,82,0.25); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.08; pointer-events: none; }
+    .orb1 { width: 500px; height: 500px; background: var(--accent2); top: -100px; right: -100px; }
+    .orb2 { width: 350px; height: 350px; background: var(--accent3); bottom: 0; left: 20%; }
+
+    /* ── sections ── */
+    section { padding: 7rem 4rem; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin-bottom: 4rem; color: var(--primary); }
+
+    /* ── circles ── */
+    .circles-grid { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: flex-start; }
+    .circle-card { position: relative; width: 260px; height: 260px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; cursor: pointer; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s; border: 2px solid var(--accent2); background: var(--surface); overflow: hidden; }
+    .circle-card::before { content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.4s; }
+    .circle-card:hover { transform: translateY(-8px) scale(1.04); }
+    .circle-card:hover::before { opacity: 1; }
+    #experience .circle-card::before { background: radial-gradient(circle at center, rgba(91,164,212,0.08), transparent 70%); }
+    #experience .circle-card:hover { box-shadow: 0 20px 50px rgba(91,164,212,0.15); border-color: rgba(91,164,212,0.6); }
+    #skills .circle-card::before { background: radial-gradient(circle at center, rgba(26,58,82,0.08), transparent 70%); }
+    #skills .circle-card:hover { box-shadow: 0 20px 50px rgba(26,58,82,0.15); border-color: rgba(26,58,82,0.6); }
+    #achievements .circle-card::before { background: radial-gradient(circle at center, rgba(139,115,85,0.08), transparent 70%); }
+    #achievements .circle-card:hover { box-shadow: 0 20px 50px rgba(139,115,85,0.15); border-color: rgba(139,115,85,0.6); }
+    .circle-icon { font-size: 2rem; margin-bottom: 0.75rem; z-index: 1; }
+    .circle-year { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4rem; z-index: 1; }
+    #experience .circle-year { color: var(--accent2); }
+    #skills .circle-year { color: var(--primary); }
+    #achievements .circle-year { color: var(--accent3); }
+    .circle-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; line-height: 1.25; margin-bottom: 0.5rem; z-index: 1; color: var(--primary); }
+    .circle-desc { font-size: 0.67rem; color: var(--muted); line-height: 1.7; z-index: 1; }
+
+    /* ── skill bars ── */
+    .skills-alt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .skill-bar-item { padding: 1.5rem 2rem; border: 1px solid var(--accent2); border-radius: 16px; background: var(--surface); transition: border-color 0.3s, transform 0.3s; }
+    .skill-bar-item:hover { border-color: var(--primary); transform: translateX(4px); background: rgba(91,164,212,0.05); }
+    .skill-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .skill-name { font-size: 0.8rem; letter-spacing: 0.08em; }
+    .skill-pct { font-size: 0.7rem; color: var(--primary); }
+    .skill-track { height: 3px; background: rgba(26,58,82,0.1); border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent2), var(--primary)); width: 0; transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* ══════════════════════════════════════════
+       CONTACT — tooltip hover links
+    ══════════════════════════════════════════ */
+    #contact {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    #contact .section-title { margin-bottom: 1rem; }
+    .contact-sub { color: var(--muted); font-size: 0.8rem; margin-bottom: 3rem; line-height: 1.8; }
+    .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+
+    /* button wrapper */
+    .contact-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--accent2);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--primary);
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+      /* let tooltip overflow */
+      overflow: visible;
+    }
+    .contact-link:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ── tooltip ── */
+    .contact-link .tooltip {
+      position: absolute;
+      /* sit above the button */
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      white-space: nowrap;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+
+      /* hide by default */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 6px 20px rgba(26,58,82,0.18);
+      z-index: 9000;
+    }
+
+    /* downward caret */
+    .contact-link .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--primary);
+    }
+
+    /* reveal on hover */
+    .contact-link:hover .tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── footer ── */
+    footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface); }
+    footer span { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+
+    /* ── animations ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .circles-grid { justify-content: center; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SJ.</div>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <p class="hero-tag">SHREYA JALAN</p>
+  <p class="hero-tag">open for internship</p>
+  <h1>Creative <em>events<br>strategist</em> and storyteller</h1>
+  <p class="hero-sub">A proactive student leader who takes initiative and works collaboratively in diverse teams.</p>
+  <div class="hero-cta">
+    <a href="#experience" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">// 01</p>
+  <h2 class="section-title reveal">Past <em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--accent2)">Experiences</em></h2>
+  <div class="circles-grid">
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">2025 – Present</span>
+      <h3 class="circle-title">Strategy and Mapping</h3>
+      <p class="circle-desc">Served as the deputy director for several events at the university level, some of which are (Naftanomics, Udyam, etc)</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">2024 – 2025</span>
+      <h3 class="circle-title">Production</h3>
+      <p class="circle-desc">Served as the coordinator, being the only undergraduate member in a team of all postgraduate students</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">2023 – 2024</span>
+      <h3 class="circle-title">Stark Student Leader</h3>
+      <p class="circle-desc">Served as the Director General for LMGMUN, leading and training a team of 500+ students</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">2022 – 2023</span>
+      <h3 class="circle-title">Lead Organiser</h3>
+      <p class="circle-desc">Served as the lead organiser for TedX.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);">
+  <p class="section-label reveal">// 02</p>
+  <h2 class="section-title reveal">Skill <em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--accent2)">Sets</em></h2>
+  <div class="circles-grid">
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">Proficiency</span>
+      <h3 class="circle-title">Leadership</h3>
+      <p class="circle-desc">I lead with clarity, empathy, and accountability to drive teams toward shared goals and high-impact outcomes.</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">Proficiency</span>
+      <h3 class="circle-title">Communication</h3>
+      <p class="circle-desc">I communicate ideas clearly, confidently, and creatively—connecting people, perspectives, and purpose in every project I lead.</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">Proficiency</span>
+      <h3 class="circle-title">Strategic Thinking</h3>
+      <p class="circle-desc">I translate ideas into actionable strategies by aligning creativity with long-term vision and measurable results.</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon"></div>
+      <span class="circle-year">Proficiency</span>
+      <h3 class="circle-title">Analytical Mindset</h3>
+      <p class="circle-desc">I use data, insights, and critical thinking to evaluate performance and make informed, result-driven decisions.</p>
+    </div>
+  </div>
+
+  <div class="skills-alt-grid" style="margin-top:4rem;">
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Canva</span><span class="skill-pct">95%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
+    </div>
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Campaign Management</span><span class="skill-pct">92%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="92"></div></div>
+    </div>
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Content Calendar Planning</span><span class="skill-pct">88%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="88"></div></div>
+    </div>
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Google Trends</span><span class="skill-pct">78%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="78"></div></div>
+    </div>
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Google Scholar</span><span class="skill-pct">65%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="65"></div></div>
+    </div>
+    <div class="skill-bar-item reveal">
+      <div class="skill-bar-top"><span class="skill-name">Google Ads</span><span class="skill-pct">72%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-pct="72"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label reveal">// 03</p>
+  <h2 class="section-title reveal"><em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--accent3)">Achievements</em></h2>
+  <div class="circles-grid">
+    <div class="circle-card reveal">
+      <div class="circle-icon">📌</div>
+      <span class="circle-year">2023-2025</span>
+      <h3 class="circle-title">Achievements as a student leader</h3>
+      <p class="circle-desc">Leading TedX, International LMGMUN, ENTENTE, etc</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon">🏆</div>
+      <span class="circle-year">2023-2024</span>
+      <h3 class="circle-title">Awards</h3>
+      <p class="circle-desc">3 Best Delegate Gavels and one Director General Gavel</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon">🎓</div>
+      <span class="circle-year">2024</span>
+      <h3 class="circle-title">High School</h3>
+      <p class="circle-desc">All education up till 2024 from La Martiniere Girls' College</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon">🖇️</div>
+      <span class="circle-year">2025</span>
+      <h3 class="circle-title">Coordinator</h3>
+      <p class="circle-desc">Served as the coordinator for a team of 50+ students in FIPI</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon">✍️</div>
+      <span class="circle-year">2026</span>
+      <h3 class="circle-title">Additional Courses</h3>
+      <p class="circle-desc">Digital Marketing, Inclusive Leadership and Professional Communication & Business Etiquette</p>
+    </div>
+    <div class="circle-card reveal">
+      <div class="circle-icon">📈</div>
+      <span class="circle-year">2024-2027</span>
+      <h3 class="circle-title">Undergraduate Degree</h3>
+      <p class="circle-desc">Bachelor in Business Administration from UPES</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal" style="display:inline-block;">// 04</p>
+  <h2 class="section-title reveal">Let's <em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--accent2)">Connect</em></h2>
+  <p class="contact-sub reveal">Open to interesting projects, collaborations, and conversations.<br>Drop me a line or find me across the web.</p>
+
+  <div class="contact-links reveal">
+
+    <!-- Replace the href values and tooltip text with your real details -->
+
+    <a href="mailto:shreyajalan2005@gmail.com" class="contact-link">
+      Email
+      <span class="tooltip">shreyajalan2005@gmail.com</span>
+    </a>
+
+    <a href="https://www.linkedin.com/in/shreya-jalan-511766327/" target="_blank" rel="noopener" class="contact-link">
+      LinkedIn
+      <span class="tooltip">linkedin.shreyajalan</span>
+    </a>
+
+    <a href="https://github.com/Shreyaupes06" target="_blank" rel="noopener" class="contact-link">
+      GitHub
+      <span class="tooltip">github.shreyajalan</span>
+    </a>
+
+    <a href="https://www.instagram.com/__shreyajalan.__/" target="_blank" rel="noopener" class="contact-link">
+      Instagram
+      <span class="tooltip">__shreyajalan.__</span>
+    </a>
+
+    <a href="tel:+91 73553441614" class="contact-link">
+      Phone
+      <span class="tooltip">+91 73553441614</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Shreya Jalan — All rights reserved</span>
+  <span>Built with craft &amp; care ✦</span>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  const fills = document.querySelectorAll('.skill-fill');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.pct + '%';
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => barObs.observe(f));
+</script>
+</body>
+</html>
